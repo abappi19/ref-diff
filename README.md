@@ -8,14 +8,9 @@ It is plain Node 18 or newer. It has no dependencies and no build step, and it n
 
 ## Install
 
-```bash
-npm i -D ref-diff
-```
-
-You can also install from GitHub, at a tag, or from a release file:
+ref-diff installs straight from GitHub. Pin a tag, or use the release file:
 
 ```bash
-npm i -D github:abappi19/ref-diff
 npm i -D github:abappi19/ref-diff#v0.1.1
 npm i -D https://github.com/abappi19/ref-diff/releases/download/v0.1.1/ref-diff-0.1.1.tgz
 ```
