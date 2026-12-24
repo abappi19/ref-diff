@@ -1,6 +1,6 @@
 {
 	"name": "ref-diff",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Diff a copy of shared code against its upstream, after formatting the upstream the way the copy is formatted.",
 	"license": "MIT",
 	"repository": {

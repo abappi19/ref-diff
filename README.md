@@ -9,9 +9,15 @@ It is plain Node 18 or newer. It has no dependencies and no build step, and it n
 ## Install
 
 ```bash
+npm i -D ref-diff
+```
+
+You can also install from GitHub, at a tag, or from a release file:
+
+```bash
 npm i -D github:abappi19/ref-diff
-npm i -D github:abappi19/ref-diff#v0.1.0     # a tag
-npm i -D https://github.com/abappi19/ref-diff/releases/download/v0.1.0/ref-diff-0.1.0.tgz   # a release file
+npm i -D github:abappi19/ref-diff#v0.1.1
+npm i -D https://github.com/abappi19/ref-diff/releases/download/v0.1.1/ref-diff-0.1.1.tgz
 ```
 
 `bun add -d`, `pnpm add -D` and `yarn add -D` take the same sources.
@@ -66,8 +72,8 @@ format: "biome format --write .", formatConfig: ["biome.json"]
 | Command                             | What it does                                                                                                                                                 |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `ref-diff dump [--clean] [--check]` | Writes one Markdown diff per changed file to `out` and prints a summary. `--clean` empties `out` first. `--check` exits 1 if any file differs or is missing. |
-| `ref-diff diff <file> [--print]`    | Opens a file, from either side, next to its counterpart in the editor. `--print` writes the diff to stdout.                                                  |
-| `ref-diff copy <file>`              | Copies the upstream version over the local file, formatted with your command.                                                                                |
+| `ref-diff diff <file> [--print]`    | Opens a file, from either side or a generated `.md` dump file, next to its counterpart in the editor. `--print` writes the diff to stdout.                   |
+| `ref-diff copy <file>`              | Copies the upstream version over the local file, formatted with your command. It also accepts a generated `.md` dump file.                                   |
 | `ref-diff init`                     | Writes a starter config. It refuses to overwrite one.                                                                                                        |
 | `--help`, `--version`               |                                                                                                                                                              |
 
@@ -103,7 +109,74 @@ git add references/upstream && git commit -m "move the reference to the <feature
 
 ## VS Code tasks and agents
 
-`example/.vscode/tasks.json` runs `ref-diff diff` and `ref-diff copy` on the open file. `AGENTS.md` is sample text to give a coding agent so it knows where the reference is and what counts as a real difference.
+Put this in `.vscode/tasks.json`. `Diff with reference` and `Copy reference to current` run on the open file, which can be a source file from either side or a generated file in `ref-diff/`. The other three run `dump`.
+
+```json
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Diff with reference",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "diff", "${file}"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "silent",
+				"close": true,
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Copy reference to current",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "copy", "${file}"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "silent",
+				"close": true,
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Dump reference diffs",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "dump"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Dump reference diffs (clean)",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "dump", "--clean"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Check reference diffs",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "dump", "--check"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		}
+	]
+}
+```
+
+`AGENTS.md` is sample text to give a coding agent so it knows where the reference is and what counts as a real difference.
 
 ## Example
 

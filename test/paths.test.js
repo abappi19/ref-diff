@@ -100,6 +100,17 @@ describe("single file", () => {
 		expect(run(root, "diff", "mobile/src/shared/schema.ts", "--print").stdout).toBe("");
 	});
 
+	it("accepts a dump file for diff and copy", () => {
+		const root = project();
+		run(root, "dump", "--clean");
+		const dumpFile = "ref-diff/mobile/src/shared/schema.ts.md";
+		const viaDump = run(root, "diff", dumpFile, "--print").stdout;
+		expect(viaDump).toBe(run(root, "diff", "mobile/src/shared/schema.ts", "--print").stdout);
+		expect(viaDump).toContain("role");
+		expect(run(root, "copy", dumpFile).stdout).toContain("Overwrote mobile/src/shared/schema.ts");
+		expect(run(root, "diff", "mobile/src/shared/schema.ts", "--print").stdout).toBe("");
+	});
+
 	it("rejects a file outside the map", () => {
 		const res = run(project(), "diff", "web/index.html", "--print");
 		expect(res.status).toBe(1);

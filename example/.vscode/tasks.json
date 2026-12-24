@@ -6,14 +6,57 @@
 			"type": "shell",
 			"command": "npx",
 			"args": ["ref-diff", "diff", "${file}"],
-			"presentation": { "reveal": "silent", "close": true }
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "silent",
+				"close": true,
+				"panel": "shared"
+			}
 		},
 		{
 			"label": "Copy reference to current",
 			"type": "shell",
 			"command": "npx",
 			"args": ["ref-diff", "copy", "${file}"],
-			"presentation": { "reveal": "silent", "close": true }
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "silent",
+				"close": true,
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Dump reference diffs",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "dump"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Dump reference diffs (clean)",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "dump", "--clean"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Check reference diffs",
+			"type": "shell",
+			"command": "npx",
+			"args": ["ref-diff", "dump", "--check"],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
 		}
 	]
 }

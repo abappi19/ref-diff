@@ -18,8 +18,15 @@ function toCurrent(ctx, file) {
 	return null;
 }
 
+// A generated dump file (<out>/<path>.md) stands for the source file at <path>.
+const toSource = (ctx, file) =>
+	underOrEqual(file, ctx.out) && file.endsWith(".md")
+		? path.join(ctx.root, path.relative(ctx.out, file).slice(0, -3))
+		: file;
+
 // The reference can sit inside the current root, so check the reference root first.
-function resolvePair(ctx, file) {
+function resolvePair(ctx, input) {
+	const file = toSource(ctx, input);
 	const fromReference = underOrEqual(file, ctx.reference);
 	const reference = fromReference ? file : toReference(ctx, file);
 	const current = fromReference ? toCurrent(ctx, file) : file;

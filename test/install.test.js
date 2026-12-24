@@ -19,7 +19,13 @@ it("works after npm pack and npm install", { timeout: 120000 }, () => {
 	expect(install.status, install.stderr).toBe(0);
 
 	const pkg = path.join(app, "node_modules/ref-diff");
-	expect(fs.readdirSync(pkg).sort()).toEqual(["LICENSE", "README.md", "bin", "package.json", "src"]);
+	expect(fs.readdirSync(pkg).sort()).toEqual([
+		"LICENSE",
+		"README.md",
+		"bin",
+		"package.json",
+		"src",
+	]);
 
 	// The example's shared folders and config, with the config pointing at them.
 	for (const dir of ["web/src/shared", "mobile/src/shared"])
