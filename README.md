@@ -1,6 +1,6 @@
 # ref-diff example
 
-A small web app and a mobile app whose shared code started as a copy of the web code, plus the scripts that diff the copy against its upstream. It is the example for the blog post <BLOG_URL>, and it uses the same function names as the post.
+A small web app and a mobile app whose shared code started as a copy of the web code, plus the scripts that diff the copy against its upstream. It is the example for the blog post [Porting a Live Web App to Mobile While It Kept Changing](https://abappi19.axonpack.dev/blogs/porting-a-live-web-app-to-mobile-while-it-kept-changing), and it uses the same function names as the post.
 
 - `web/` is the upstream: a Vite, React and TypeScript app with its shared code in `web/src/shared/`.
 - `mobile/` is an Expo app. `mobile/src/shared/` is a copy of the web code that has drifted on purpose.
