@@ -1,0 +1,3 @@
+{
+	"ignorePatterns": ["ref-diff", "node_modules", "dist"]
+}

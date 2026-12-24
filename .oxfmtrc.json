@@ -1,0 +1,4 @@
+{
+	"useTabs": true,
+	"ignorePatterns": ["ref-diff", "node_modules", "**/node_modules", "bun.lock"]
+}

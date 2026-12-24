@@ -1,0 +1,26 @@
+{
+	"name": "ref-diff-example",
+	"private": true,
+	"workspaces": [
+		"web",
+		"mobile"
+	],
+	"scripts": {
+		"ref-diff": "node scripts/generate-ref-diff.js --clean",
+		"ref:dump": "node scripts/generate-ref-diff.js --clean",
+		"ref:diff": "node scripts/diff-with-reference.js",
+		"ref:copy": "node scripts/copy-reference-to-current.js",
+		"test": "vitest run",
+		"lint": "oxlint",
+		"format": "oxfmt",
+		"typecheck": "tsc -p web --noEmit && tsc -p mobile --noEmit",
+		"build:web": "bun run --cwd web build"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0",
+		"oxfmt": "latest",
+		"oxlint": "latest",
+		"typescript": "~6.0.3",
+		"vitest": "latest"
+	}
+}
