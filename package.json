@@ -2,7 +2,11 @@
 	"name": "ref-diff",
 	"version": "0.1.0",
 	"description": "Diff a copy of shared code against its upstream, after formatting the upstream the way the copy is formatted.",
-	"repository": "github:abappi19/ref-diff",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/abappi19/ref-diff.git"
+	},
 	"bin": {
 		"ref-diff": "bin/ref-diff.js"
 	},
