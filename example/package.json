@@ -1,0 +1,20 @@
+{
+	"name": "ref-diff-example",
+	"private": true,
+	"workspaces": [
+		"web",
+		"mobile"
+	],
+	"scripts": {
+		"ref-diff": "ref-diff dump --clean",
+		"ref:diff": "ref-diff diff",
+		"ref:copy": "ref-diff copy",
+		"typecheck": "tsc -p web --noEmit && tsc -p mobile --noEmit",
+		"build:web": "bun run --cwd web build"
+	},
+	"devDependencies": {
+		"oxfmt": "latest",
+		"ref-diff": "file:..",
+		"typescript": "~6.0.3"
+	}
+}

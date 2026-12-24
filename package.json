@@ -1,26 +1,29 @@
 {
-	"name": "ref-diff-example",
-	"private": true,
-	"workspaces": [
-		"web",
-		"mobile"
+	"name": "ref-diff",
+	"version": "0.1.0",
+	"description": "Diff a copy of shared code against its upstream, after formatting the upstream the way the copy is formatted.",
+	"repository": "github:abappi19/ref-diff",
+	"bin": {
+		"ref-diff": "bin/ref-diff.js"
+	},
+	"files": [
+		"bin",
+		"src"
 	],
+	"type": "commonjs",
+	"main": "src/index.js",
+	"types": "src/index.d.ts",
 	"scripts": {
-		"ref-diff": "node scripts/generate-ref-diff.js --clean",
-		"ref:dump": "node scripts/generate-ref-diff.js --clean",
-		"ref:diff": "node scripts/diff-with-reference.js",
-		"ref:copy": "node scripts/copy-reference-to-current.js",
 		"test": "vitest run",
 		"lint": "oxlint",
-		"format": "oxfmt",
-		"typecheck": "tsc -p web --noEmit && tsc -p mobile --noEmit",
-		"build:web": "bun run --cwd web build"
+		"format": "oxfmt"
 	},
 	"devDependencies": {
-		"@types/node": "^24.0.0",
 		"oxfmt": "latest",
 		"oxlint": "latest",
-		"typescript": "~6.0.3",
 		"vitest": "latest"
+	},
+	"engines": {
+		"node": ">=18"
 	}
 }

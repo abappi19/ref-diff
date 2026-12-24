@@ -4,15 +4,15 @@
 		{
 			"label": "Diff with reference",
 			"type": "shell",
-			"command": "node",
-			"args": ["${workspaceFolder}/scripts/diff-with-reference.js", "${file}"],
+			"command": "npx",
+			"args": ["ref-diff", "diff", "${file}"],
 			"presentation": { "reveal": "silent", "close": true }
 		},
 		{
 			"label": "Copy reference to current",
 			"type": "shell",
-			"command": "node",
-			"args": ["${workspaceFolder}/scripts/copy-reference-to-current.js", "${file}"],
+			"command": "npx",
+			"args": ["ref-diff", "copy", "${file}"],
 			"presentation": { "reveal": "silent", "close": true }
 		}
 	]

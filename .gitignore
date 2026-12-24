@@ -3,4 +3,5 @@ dist/
 .expo/
 expo-env.d.ts
 ref-diff/
+*.tgz
 .DS_Store
